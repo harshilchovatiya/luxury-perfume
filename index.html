@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ÉCLAT — A global luxury fragrance maison. Experience the pinnacle of haute perfumery." />
+  <title>ÉCLAT — Official Online Boutique</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&family=EB+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ CURSOR ═══════════════════════════════ -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ═══════════════════════════════ NAV ═══════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-logo magnetic" data-strength="10">ÉCLAT</div>
+    <ul class="nav-links">
+      <li><a href="#vision" class="nav-link magnetic" data-strength="20">Maison</a></li>
+      <li><a href="#fragrance" class="nav-link magnetic" data-strength="20">The Scent</a></li>
+      <li><a href="#notes" class="nav-link magnetic" data-strength="20">Notes</a></li>
+      <li><a href="#purchase" class="nav-link magnetic" data-strength="20">Acquire</a></li>
+      <li><a href="#" id="open-quiz" class="nav-link gold-link magnetic" data-strength="20">Find Your Scent</a></li>
+    </ul>
+    <div class="nav-right">
+      <button id="sound-toggle" aria-label="Toggle ambient sound" class="magnetic" data-strength="30">
+        <span class="sound-icon">♪</span>
+      </button>
+      <a href="#purchase" class="nav-cta magnetic" data-strength="30">Acquire</a>
+    </div>
+    <button class="hamburger magnetic" data-strength="30" id="hamburger" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      <li><a href="#vision" class="mobile-link">Maison</a></li>
+      <li><a href="#fragrance" class="mobile-link">The Scent</a></li>
+      <li><a href="#notes" class="mobile-link">Notes</a></li>
+      <li><a href="#purchase" class="mobile-link">Acquire</a></li>
+      <li><a href="#" id="open-quiz-mobile" class="mobile-link gold-link">Find Your Scent</a></li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════ QUIZ OVERLAY ══════════════════════════ -->
+  <div id="quiz-overlay" class="quiz-overlay">
+    <div class="quiz-close magnetic" data-strength="40">+</div>
+    <div class="quiz-container">
+      <div class="quiz-progress"><div class="quiz-bar"></div></div>
+      <div class="quiz-screens">
+        <div class="quiz-screen active" data-step="1">
+          <p class="quiz-eyebrow">The Consultation</p>
+          <h2>How do you want to be <em>remembered?</em></h2>
+          <div class="quiz-options">
+            <button class="quiz-btn magnetic" data-strength="15" data-value="mysterious">A lingering mystery <span class="hover-sweep"></span></button>
+            <button class="quiz-btn magnetic" data-strength="15" data-value="powerful">An undeniable presence <span class="hover-sweep"></span></button>
+            <button class="quiz-btn magnetic" data-strength="15" data-value="intimate">A whispered secret <span class="hover-sweep"></span></button>
+          </div>
+        </div>
+        <div class="quiz-screen" data-step="2">
+          <p class="quiz-eyebrow">The Environment</p>
+          <h2>Where does your <em>night begin?</em></h2>
+          <div class="quiz-options">
+            <button class="quiz-btn magnetic" data-strength="15" data-value="gala">A Parisian grand ballroom <span class="hover-sweep"></span></button>
+            <button class="quiz-btn magnetic" data-strength="15" data-value="speakeasy">A dimly lit jazz lounge <span class="hover-sweep"></span></button>
+            <button class="quiz-btn magnetic" data-strength="15" data-value="terrace">A private rooftop overlooking the city <span class="hover-sweep"></span></button>
+          </div>
+        </div>
+        <div class="quiz-screen" data-step="3">
+          <p class="quiz-eyebrow">The Note</p>
+          <h2>Which element draws you in?</h2>
+          <div class="quiz-options">
+            <button class="quiz-btn magnetic" data-strength="15" data-value="wood">Smoked Oud & Leather <span class="hover-sweep"></span></button>
+            <button class="quiz-btn magnetic" data-strength="15" data-value="floral">Midnight Jasmine & Rose <span class="hover-sweep"></span></button>
+            <button class="quiz-btn magnetic" data-strength="15" data-value="spice">Saffron & Golden Amber <span class="hover-sweep"></span></button>
+          </div>
+        </div>
+        <div class="quiz-screen result" data-step="4">
+          <p class="quiz-eyebrow">Your Signature</p>
+          <h2 id="quiz-result-title">Nuit Absolue</h2>
+          <p class="quiz-result-desc">A masterpiece tailored to your magnetic aura.</p>
+          <div class="quiz-result-img-wrap float-anim">
+            <img src="assets/images/product.png" alt="Recommended Perfume" class="quiz-result-img" />
+          </div>
+          <button class="btn-primary magnetic" data-strength="30" onclick="document.querySelector('.quiz-close').click(); gsap.to(window, {scrollTo: '#purchase', duration: 1.5, ease: 'power3.inOut'})">
+            <span>Acquire Ritual</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ HERO ═══════════════════════════════════ -->
+  <section id="hero">
+    <!-- Fullscreen cinematic background -->
+    <div class="hero-bg">
+      <img src="assets/images/hero.png" alt="ÉCLAT Signature Perfume" class="hero-img" id="hero-img" />
+      <div class="hero-vignette"></div>
+      <div class="hero-overlay"></div>
+      <!-- Layered atmospheric mist -->
+      <div class="hero-mist m-1"></div>
+      <div class="hero-mist m-2"></div>
+      <div class="hero-mist m-3"></div>
+      <div class="mist-layer m-slow"></div>
+      <!-- Subtle film grain texture -->
+      <div class="hero-grain"></div>
+    </div>
+
+    <!-- Editorial-style layout: left-anchored text block -->
+    <div class="hero-content">
+      <div class="hero-eyebrow-row" id="hero-eyebrow-row">
+        <div class="hero-eyebrow-line"></div>
+        <p class="hero-sub">PARIS · MAISON DE PARFUM · EST. 2018</p>
+      </div>
+
+      <h1 class="hero-title" id="hero-title">
+        Born from<br /><em>Silence &amp; Shadow</em>
+      </h1>
+
+      <div class="hero-meta" id="hero-meta">
+        <div class="hero-divider"></div>
+        <p class="hero-desc">The signature of those who leave<br />an impression without saying a word.</p>
+      </div>
+
+      <a href="#fragrance" class="hero-cta magnetic" data-strength="30" id="hero-cta">
+        <span class="cta-text">Discover the Scent</span>
+        <span class="cta-line"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M7 17L17 7M17 7H7M17 7v10"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Side edition tag (right edge) -->
+    <div class="hero-edition" id="hero-edition">
+      <span>Nuit Absolue</span>
+      <span>No. 01 — Signature</span>
+    </div>
+
+    <!-- Animated scroll indicator -->
+    <div class="hero-scroll-indicator" id="hero-scroll">
+      <div class="scroll-track"><div class="scroll-thumb"></div></div>
+      <span>SCROLL</span>
+    </div>
+
+    <canvas id="particles-canvas"></canvas>
+  </section>
+
+  <!-- ═══════════════════════════════ MANIFESTO ═════════════════════════════ -->
+  <section id="manifesto">
+    <div class="manifesto-bg-text">ÉCLAT</div>
+    <div class="manifesto-inner">
+      <p class="section-eyebrow reveal-up">The Manifesto</p>
+      <blockquote class="manifesto-quote reveal-up">
+        "Some fragrances whisper.<br /><em>Éclat speaks in silence.</em>"
+      </blockquote>
+      <p class="manifesto-body reveal-up">
+        We do not create perfume. We distil memory into mist,<br />
+        confidence into essence, desire into a ritual.<br />
+        ÉCLAT is not worn — it is inhabited.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOUNDER VISION ════════════════════════ -->
+  <section id="vision">
+    <div class="story-grid">
+      <div class="story-visual reveal-left float-anim">
+        <div class="vision-img-wrap">
+          <img src="assets/images/craftsmanship.png" alt="Vision" class="vision-img" id="vision-parallax" />
+          <div class="vision-overlay"></div>
+          <div class="img-light-sweep"></div>
+        </div>
+      </div>
+      <div class="story-text">
+        <p class="section-eyebrow reveal-right">The Founder's Vision</p>
+        <h2 class="section-title reveal-right">Perfume is the<br /><em>unseen accessory.</em></h2>
+        <p class="section-body reveal-right">
+          ÉCLAT was founded on a singular obsession: to capture the intangible. We do not merely extract oils; we distill midnight conversations, stolen glances, and the silence right before the storm.
+        </p>
+        <p class="section-body reveal-right">
+          Every flacon is a testament to uncompromising luxury. This is beyond skin deep. This is identity.
+        </p>
+        <div class="signature reveal-right">Aurélien V.</div>
+        <p class="section-eyebrow" style="margin-top: 15px;">Master Parfumeur</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ STORY ═══════════════════════════════════ -->
+  <section id="story">
+    <div class="story-grid">
+      <div class="story-text">
+        <p class="section-eyebrow reveal-left">The Origin</p>
+        <h2 class="section-title reveal-left">A single night<br />in <em>Marrakech</em></h2>
+        <p class="section-body reveal-left">
+          In the shadow of ancient medina walls, where smoke of oud mingles with night-blooming jasmine and the desert wind carries secrets — that is where ÉCLAT was born.
+        </p>
+        <p class="section-body reveal-left">
+          Our master perfumer spent three nights wandering the souks, collecting not bottles, but impressions. The result is a scent that cannot be described — only felt.
+        </p>
+        <div class="story-detail reveal-left">
+          <span>Est. 2018 · Paris</span>
+          <span>Eau de Parfum · 30ml / 100ml</span>
+        </div>
+      </div>
+      <div class="story-visual reveal-right float-anim">
+        <div class="story-img-wrap" id="story-img-wrap">
+          <div class="story-img-inner">
+            <img src="assets/images/product.png" alt="ÉCLAT perfume bottle" class="story-img" id="story-bottle" />
+            <div class="story-img-glow"></div>
+            <div class="img-light-sweep"></div>
+          </div>
+          <div class="story-badge">
+            <span>No. 01</span>
+            <span>Signature</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CRAFTSMANSHIP (Horizontal) ═════════════ -->
+  <section id="craftsmanship">
+    <div class="craft-header">
+      <p class="section-eyebrow reveal-up">Savoir-Faire</p>
+      <h2 class="section-title reveal-up">An Obsession with<br /><em>Purity</em></h2>
+    </div>
+    <div class="craft-scroll-container">
+      <div class="craft-track">
+        <div class="craft-panel">
+          <div class="craft-img-wrap">
+            <img src="assets/images/craftsmanship.png" alt="Extraction" class="craft-img" />
+            <div class="img-light-sweep"></div>
+          </div>
+          <div class="craft-info">
+            <span class="craft-num">01.</span>
+            <h3>The Harvest</h3>
+            <p>Jasmine Sambac hand-picked before dawn in Grasse, ensuring the highest concentration of volatile aromatic oils.</p>
+          </div>
+        </div>
+        <div class="craft-panel">
+          <div class="craft-img-wrap">
+            <img src="assets/images/notes.png" alt="Maturation" class="craft-img" style="filter: grayscale(0.5) contrast(1.2);" />
+            <div class="img-light-sweep"></div>
+          </div>
+          <div class="craft-info">
+            <span class="craft-num">02.</span>
+            <h3>Maceration</h3>
+            <p>Rested in darkened oak cellars for precisely 12 months. Time is our most luxurious ingredient.</p>
+          </div>
+        </div>
+        <div class="craft-panel">
+          <div class="craft-img-wrap">
+            <img src="assets/images/product.png" alt="Bottling" class="craft-img" style="object-position: top;" />
+            <div class="img-light-sweep"></div>
+          </div>
+          <div class="craft-info">
+            <span class="craft-num">03.</span>
+            <h3>The Seal</h3>
+            <p>Each flacon is hand-polished, individually numbered, and sealed with our signature gilded wire.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FRAGRANCE 3D SHOWCASE ══════════════════ -->
+  <section id="fragrance">
+    <div class="frag-bg-wrap">
+      <img src="assets/images/product.png" alt="ÉCLAT fragrance" class="frag-bg-img" id="frag-parallax" />
+      <div class="frag-overlay"></div>
+    </div>
+    <div class="frag-content">
+      <p class="section-eyebrow reveal-up" style="color: rgba(212,175,55,0.7);">The Fragrance</p>
+      <h2 class="frag-title reveal-up">NUIT<br /><em>ABSOLUE</em></h2>
+      <p class="frag-desc reveal-up">
+        The darkness before dawn.<br />The warmth of skin against silk.
+      </p>
+      <div class="frag-stats reveal-up">
+        <div class="frag-stat"><span class="stat-num" data-count="97">0</span><span class="stat-label">Rare Ingredients</span></div>
+        <div class="frag-stat"><span class="stat-num" data-count="12">0</span><span class="stat-label">Months Matured</span></div>
+        <div class="frag-stat"><span class="stat-num" data-count="3">0</span><span class="stat-label">Master Perfumers</span></div>
+      </div>
+    </div>
+
+    <div class="bottle-showcase" id="bottle-showcase">
+      <div class="bottle-stage" id="bottle-stage">
+        <!-- Environmental lighting -->
+        <div class="bottle-glow-ring"></div>
+        <div class="bottle-backlight"></div>
+        
+        <!-- Enhanced 3D Bottle Group -->
+        <div id="interactive-bottle" class="float-anim">
+          <img src="assets/images/product.png" alt="Nuit Absolue" class="bottle-3d" id="bottle-3d" />
+          <!-- Layered glass reflections -->
+          <div class="bottle-glare" id="bottle-glare"></div>
+          <div class="bottle-rim-light"></div>
+        </div>
+        
+        <!-- Hotspots Overlay -->
+        <div class="bottle-hotspots">
+          <div class="hotspot hs-1" data-title="Crystal Stopper" data-desc="Hand-cut Baccarat crystal, weighted perfectly.">
+            <div class="hs-dot magnetic" data-strength="20"></div>
+          </div>
+          <div class="hotspot hs-2" data-title="La Nuit Elixir" data-desc="An intense 30% pure Parfum concentration.">
+            <div class="hs-dot magnetic" data-strength="20"></div>
+          </div>
+          <div class="hotspot hs-3" data-title="Vermeil Plaque" data-desc="18k gold vermeil plaque, deeply engraved.">
+            <div class="hs-dot magnetic" data-strength="20"></div>
+          </div>
+        </div>
+
+        <div class="bottle-shadow" id="bottle-shadow"></div>
+        <div class="bottle-mist-wrap">
+          <div class="bottle-mist bm1"></div>
+          <div class="bottle-mist bm2"></div>
+        </div>
+      </div>
+      <p class="bottle-hint">DRAG TO ROTATE</p>
+      
+      <div class="hotspot-panel" id="hs-panel">
+        <h4 id="hs-title">Feature</h4>
+        <p id="hs-desc">Details</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ NOTES ═══════════════════════════════════ -->
+  <section id="notes">
+    <div class="notes-header">
+      <p class="section-eyebrow reveal-up">Olfactory Composition</p>
+      <h2 class="section-title reveal-up">The Architecture<br />of <em>Scent</em></h2>
+    </div>
+
+    <div class="notes-visual reveal-up float-anim">
+      <img src="assets/images/notes.png" alt="Fragrance ingredients" class="notes-bg-img" id="notes-img-parallax" />
+      <div class="img-light-sweep"></div>
+    </div>
+
+    <div class="notes-pyramid">
+      <div class="note-tier reveal-up" data-tier="top">
+        <div class="tier-label"><div class="tier-line"></div><span>TOP NOTES</span><div class="tier-line"></div></div>
+        <p class="tier-sub">The First Impression · 0–30 minutes</p>
+        <div class="note-cards">
+          <div class="note-card magnetic" data-strength="15" data-note="bergamot">
+            <div class="hover-sweep"></div>
+            <div class="note-icon">◈</div><h4>Bergamot</h4><p>Sparkling citrus clarity</p>
+          </div>
+          <div class="note-card magnetic" data-strength="15" data-note="aldehydes">
+            <div class="hover-sweep"></div>
+            <div class="note-icon">✦</div><h4>Aldehydes</h4><p>Luminous, soapy shimmer</p>
+          </div>
+          <div class="note-card magnetic" data-strength="15" data-note="saffron">
+            <div class="hover-sweep"></div>
+            <div class="note-icon">❂</div><h4>Saffron</h4><p>Exotic spice, golden warmth</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-tier reveal-up" data-tier="heart">
+        <div class="tier-label"><div class="tier-line"></div><span>HEART NOTES</span><div class="tier-line"></div></div>
+        <p class="tier-sub">The Soul · 30 min–4 hours</p>
+        <div class="note-cards">
+          <div class="note-card magnetic" data-strength="15" data-note="rose">
+            <div class="hover-sweep"></div>
+            <div class="note-icon">❋</div><h4>Damascena Rose</h4><p>Sultan's garden at twilight</p>
+          </div>
+          <div class="note-card magnetic" data-strength="15" data-note="iris">
+            <div class="hover-sweep"></div>
+            <div class="note-icon">✿</div><h4>Iris Absolue</h4><p>Powdery, violet elegance</p>
+          </div>
+          <div class="note-card magnetic" data-strength="15" data-note="jasmine">
+            <div class="hover-sweep"></div>
+            <div class="note-icon">❀</div><h4>Jasmine Sambac</h4><p>Intoxicating night bloom</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-tier reveal-up" data-tier="base">
+        <div class="tier-label"><div class="tier-line"></div><span>BASE NOTES</span><div class="tier-line"></div></div>
+        <p class="tier-sub">The Memory · 4+ hours</p>
+        <div class="note-cards">
+          <div class="note-card magnetic" data-strength="15" data-note="oud">
+            <div class="hover-sweep"></div>
+            <div class="note-icon">◈</div><h4>Agarwood Oud</h4><p>Ancient, resinous depth</p>
+          </div>
+          <div class="note-card magnetic" data-strength="15" data-note="amber">
+            <div class="hover-sweep"></div>
+            <div class="note-icon">◉</div><h4>Ambergris</h4><p>Oceanic, animalistic warmth</p>
+          </div>
+          <div class="note-card magnetic" data-strength="15" data-note="musk">
+            <div class="hover-sweep"></div>
+            <div class="note-icon">◎</div><h4>Black Musk</h4><p>Skin-close, eternal</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scent Journey Timeline -->
+    <div class="scent-journey reveal-up">
+      <p class="journey-label">YOUR SCENT JOURNEY</p>
+      <div class="journey-bar">
+        <div class="journey-fill" id="journey-fill"></div>
+        <div class="journey-marker jm1"><span>Open</span></div>
+        <div class="journey-marker jm2"><span>Bloom</span></div>
+        <div class="journey-marker jm3"><span>Depths</span></div>
+        <div class="journey-marker jm4"><span>Memory</span></div>
+      </div>
+      <div class="journey-stages"><span>0 min</span><span>1 hr</span><span>4 hr</span><span>8 hr+</span></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ MOODS ════════════════════════════════════ -->
+  <section id="moods">
+    <div class="moods-header">
+      <p class="section-eyebrow reveal-up">Occasions</p>
+      <h2 class="section-title reveal-up">When to<br /><em>Wear Éclat</em></h2>
+    </div>
+    <div class="moods-grid">
+      <div class="mood-card reveal-up magnetic" data-strength="15">
+        <div class="hover-sweep"></div>
+        <div class="mood-icon-wrap"><div class="mood-icon">☽</div></div>
+        <h3>Midnight Soirée</h3>
+        <p>When candlelight meets champagne and conversation dims to whispers</p>
+        <div class="mood-tag">Evening Wear</div>
+      </div>
+      <div class="mood-card reveal-up magnetic" data-strength="15">
+        <div class="hover-sweep"></div>
+        <div class="mood-icon-wrap"><div class="mood-icon">◈</div></div>
+        <h3>Power Presence</h3>
+        <p>The boardroom, the gallery, the moment you command every room</p>
+        <div class="mood-tag">Professional</div>
+      </div>
+      <div class="mood-card reveal-up magnetic" data-strength="15">
+        <div class="hover-sweep"></div>
+        <div class="mood-icon-wrap"><div class="mood-icon">♡</div></div>
+        <h3>Intimate Ritual</h3>
+        <p>Worn on bare skin, in the quiet ceremony of becoming yourself</p>
+        <div class="mood-tag">Personal</div>
+      </div>
+      <div class="mood-card reveal-up magnetic" data-strength="15">
+        <div class="hover-sweep"></div>
+        <div class="mood-icon-wrap"><div class="mood-icon">✈</div></div>
+        <h3>The Voyage</h3>
+        <p>First-class cabins, foreign hours, the scent that marks territory</p>
+        <div class="mood-tag">Travel</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PACKAGING ══════════════════════════════ -->
+  <section id="packaging">
+    <div class="pkg-bg">
+      <img src="assets/images/packaging.png" alt="Luxury Box" class="pkg-img" id="pkg-parallax" />
+      <div class="pkg-overlay"></div>
+    </div>
+    <div class="pkg-content">
+      <p class="section-eyebrow reveal-up">The Presentation</p>
+      <h2 class="section-title reveal-up">Unboxing<br /><em>Perfection</em></h2>
+      <p class="section-body reveal-up">Housed in a sustainable, matte obsidian timber box lined with midnight satin. A ceremony in itself.</p>
+      <div class="pkg-features reveal-up">
+        <div class="pkg-feat"><span>✦</span> Gold-Leaf Embossing</div>
+        <div class="pkg-feat"><span>✦</span> Magnetic Closure</div>
+        <div class="pkg-feat"><span>✦</span> Certificate of Authenticity</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PURCHASE ══════════════════════════════════ -->
+  <section id="purchase">
+    <div class="purchase-inner">
+      <div class="purchase-visual reveal-left float-anim">
+        <div class="purchase-img-frame">
+          <img src="assets/images/product.png" alt="ÉCLAT Nuit Absolue" class="purchase-img" />
+          <div class="img-light-sweep"></div>
+        </div>
+      </div>
+
+      <div class="purchase-details reveal-right">
+        <p class="section-eyebrow">Acquire</p>
+        <h2 class="purchase-title">NUIT ABSOLUE</h2>
+        <p class="purchase-subtitle">Eau de Parfum · Signature Collection</p>
+        <p class="purchase-desc">
+          Hand-bottled in Grasse, France. Each flacon is individually numbered and presented in a black matte lacquer box with gold-leaf embossing.
+        </p>
+
+        <div class="size-selector">
+          <button class="size-btn active magnetic" data-strength="15" data-size="30" data-price="195">30 ml</button>
+          <button class="size-btn magnetic" data-strength="15" data-size="50" data-price="275">50 ml</button>
+          <button class="size-btn magnetic" data-strength="15" data-size="100" data-price="395">100 ml</button>
+        </div>
+
+        <div class="price-display">
+          <span class="price-currency">$</span>
+          <span class="price-amount" id="price-amount">195</span>
+          <span class="price-note">Free worldwide shipping · 30-day returns</span>
+        </div>
+
+        <div class="purchase-actions">
+          <button class="btn-primary magnetic" data-strength="25" id="add-to-cart">
+            <span>Add to Collection</span>
+          </button>
+          <button class="btn-secondary magnetic" data-strength="35" id="add-to-wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="purchase-meta">
+          <div class="meta-item"><span class="meta-icon">✦</span><span>Limited edition — 500 flacons worldwide</span></div>
+          <div class="meta-item"><span class="meta-icon">✦</span><span>Complimentary engraving available</span></div>
+          <div class="meta-item"><span class="meta-icon">✦</span><span>Cruelty-free · Vegan ingredients</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ TESTIMONIALS ═══════════════════════════ -->
+  <section id="testimonials">
+    <div class="testimo-slider reveal-up">
+      <div class="testimo-slide active">
+        <h3 class="testimo-quote">"It doesn't smell like perfume. It smells like dark charisma and expensive secrets."</h3>
+        <p class="testimo-author">— L'Officiel Magazine</p>
+      </div>
+      <div class="testimo-slide">
+        <h3 class="testimo-quote">"Éclat has achieved what few luxury houses can: rendering true emotion into a physical scent."</h3>
+        <p class="testimo-author">— Vogue Paris</p>
+      </div>
+      <div class="testimo-slide">
+        <h3 class="testimo-quote">"The dry-down is utterly intoxicating. A masterpiece of modern perfumery."</h3>
+        <p class="testimo-author">— GQ High Snobiety</p>
+      </div>
+    </div>
+    <div class="testimo-dots reveal-up">
+      <div class="t-dot active" data-index="0"></div>
+      <div class="t-dot" data-index="1"></div>
+      <div class="t-dot" data-index="2"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CAMPAIGN GALLERY ═══════════════════════ -->
+  <section id="campaign">
+    <div class="campaign-header">
+      <p class="section-eyebrow reveal-up">The Lifestyle</p>
+      <h2 class="section-title reveal-up">Campaign<br /><em>No. 1</em></h2>
+    </div>
+    <div class="campaign-grid">
+      <div class="camp-item tall reveal-up"><div class="img-light-sweep"></div><img src="assets/images/campaign.png" alt="Editorial 1" id="camp-parallax-1" /></div>
+      <div class="camp-item reveal-up"><div class="img-light-sweep"></div><img src="assets/images/product.png" alt="Product" /></div>
+      <div class="camp-item wide reveal-up"><div class="img-light-sweep"></div><img src="assets/images/craftsmanship.png" alt="Craft" /></div>
+      <div class="camp-item reveal-up"><div class="img-light-sweep"></div><img src="assets/images/packaging.png" alt="Packaging" /></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ NEWSLETTER ════════════════════════════════ -->
+  <section id="newsletter">
+    <div class="newsletter-inner">
+      <p class="section-eyebrow light reveal-up">The Inner Circle</p>
+      <h2 class="newsletter-title reveal-up">Enter the World<br />of <em>Éclat</em></h2>
+      <p class="newsletter-sub reveal-up">Private previews. Limited releases. Stories from the Maison.</p>
+      <form class="newsletter-form reveal-up" id="newsletter-form">
+        <input type="email" placeholder="Your email address" class="newsletter-input" id="nl-email" required />
+        <button type="submit" class="newsletter-btn magnetic" data-strength="20">Join</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">ÉCLAT</div>
+        <p>Maison de Parfum · Paris · Since 2018</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>The Maison</h5>
+          <a href="#" class="hover-underline">Our Story</a>
+          <a href="#" class="hover-underline">Artisans</a>
+          <a href="#" class="hover-underline">Sustainability</a>
+        </div>
+        <div class="footer-col">
+          <h5>Fragrances</h5>
+          <a href="#" class="hover-underline">Nuit Absolue</a>
+          <a href="#" class="hover-underline">Lumière Dorée</a>
+          <a href="#" class="hover-underline">Vetiver Noir</a>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <a href="#" class="hover-underline">Bespoke Perfumery</a>
+          <a href="#" class="hover-underline">Private Consultation</a>
+          <a href="#" class="hover-underline">Gift Wrapping</a>
+        </div>
+      </div>
+      <div class="footer-social">
+        <a href="#" class="social-link magnetic" data-strength="15">Instagram</a>
+        <a href="#" class="social-link magnetic" data-strength="15">Pinterest</a>
+        <a href="#" class="social-link magnetic" data-strength="15">WeChat</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ÉCLAT Maison de Parfum. All rights reserved.</p>
+      <p><a href="#" class="hover-underline">Privacy Policy</a> · <a href="#" class="hover-underline">Terms of Service</a></p>
+    </div>
+  </footer>
+
+  <div class="cart-toast" id="cart-toast"><span>✦</span> Added to your collection</div>
+  <audio id="ambient-audio" loop><source src="https://assets.mixkit.co/sfx/preview/mixkit-forest-ambiance-1186.mp3" type="audio/mpeg" /></audio>
+  <script src="script.js"></script>
+</body>
+</html>
